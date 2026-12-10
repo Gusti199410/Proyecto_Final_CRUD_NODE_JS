@@ -1,0 +1,126 @@
+# API REST - Proyecto Final Node.js
+
+## Descripción
+
+Este proyecto consiste en el desarrollo de una API REST utilizando Node.js y Express.js, con integración de Firebase Firestore para almacenar y gestionar información.
+
+La aplicación permite administrar productos y gestionar la autenticación de usuarios mediante JSON Web Tokens (JWT).
+
+## Tecnologías utilizadas
+
+- **Node.js:** entorno de ejecución de JavaScript.
+- **Express.js:** framework para desarrollar la API REST.
+- **Firebase Firestore:** base de datos NoSQL.
+- **Firebase:** servicios de autenticación y gestión de datos.
+- **JWT (jsonwebtoken):** autenticación y protección de rutas.
+- **dotenv:** gestión de variables de entorno.
+- **cors:** configuración de acceso entre diferentes orígenes.
+- **body-parser:** procesamiento de datos recibidos.
+
+## Requisitos previos
+
+Para ejecutar el proyecto es necesario tener instalado:
+
+- Node.js.
+- npm.
+- Una cuenta de Firebase.
+- Postman (para probar los endpoints).
+
+## Instalación
+
+1. Clonar o descargar el repositorio.
+2. Abrir una terminal en la carpeta del proyecto.
+3. Instalar las dependencias:
+
+```bash
+npm install
+```
+
+4. Configurar las variables de entorno en un archivo `.env`.
+
+Ejemplo:
+
+```env
+PORT=3000
+JWT_SECRET=tu_clave_secreta
+JWT_EXPIRES_IN=1h
+```
+
+Agregar también las credenciales o configuración de Firebase que requiera el proyecto.
+
+5. Iniciar el servidor:
+
+```bash
+npm run start
+```
+
+El servidor estará disponible en:
+
+`http://localhost:3000`
+
+## Funcionalidades
+
+### Gestión de productos
+
+- Crear productos.
+- Consultar productos.
+- Actualizar productos.
+- Eliminar productos.
+- Almacenar información en Firebase Firestore.
+
+### Autenticación de usuarios
+
+- Inicio de sesión.
+- Validación de identidad.
+- Generación de tokens JWT.
+- Protección de rutas mediante middleware.
+- Verificación de tokens Bearer.
+
+## Rutas de la API
+
+| Recurso | Ruta base |
+|---|---|
+| Productos | `/api/products` |
+| Autenticación | `/auth` |
+
+Para acceder a las rutas protegidas se debe enviar el token en el encabezado HTTP:
+
+```http
+Authorization: Bearer TU_TOKEN
+```
+
+## Pruebas
+
+Las solicitudes HTTP pueden realizarse utilizando Postman.
+
+Para las rutas protegidas es necesario iniciar sesión y utilizar el token JWT obtenido en la respuesta del login.
+
+## Estructura del proyecto
+
+```text
+PROYECTO/
+│
+├── src/
+│   ├── routes/
+│   │   ├── products.routes.js
+│   │   └── auth.routes.js
+│   │
+│   ├── controllers/
+│   ├── middlewares/
+│   ├── services/
+│   └── models/
+│
+├── .env
+├── .gitignore
+├── index.js
+├── package.json
+└── README.md
+```
+
+*La estructura representa la organización prevista de las capas del proyecto.*
+
+## Autor
+
+Proyecto Final - Curso de Node.js.
+
+Desarrollado como práctica de integración de tecnologías backend, gestión de datos y autenticación de usuarios.
